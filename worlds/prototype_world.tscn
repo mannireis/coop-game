@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://biwcxd02kpens"]
+
+[ext_resource type="PackedScene" uid="uid://c2mgdahws6dml" path="res://scenes/ui/lobby/lobby.tscn" id="1_1edys"]
+[ext_resource type="PackedScene" uid="uid://cmg0mly1spucs" path="res://scenes/player/player.tscn" id="1_j86ql"]
+[ext_resource type="Script" uid="uid://bp3mswhvp0f6r" path="res://assets/scripts/networking/multiplayer_spawner.gd" id="3_4g7on"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hli7k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_j86ql"]
+sky_material = SubResource("ProceduralSkyMaterial_hli7k")
+
+[sub_resource type="Environment" id="Environment_1edys"]
+background_mode = 2
+sky = SubResource("Sky_j86ql")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hli7k"]
+albedo_color = Color(0.23225969, 0.49852175, 0.037917696, 1)
+heightmap_scale = 1.404
+subsurf_scatter_strength = 1.0
+refraction_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_j86ql"]
+material = SubResource("StandardMaterial3D_hli7k")
+size = Vector3(1000, 0.1, 1000)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_j86ql"]
+data = PackedVector3Array(-500, 0.049999997, 500, 500, 0.049999997, 500, -500, -0.049999997, 500, 500, 0.049999997, 500, 500, -0.049999997, 500, -500, -0.049999997, 500, 500, 0.049999997, -500, -500, 0.049999997, -500, 500, -0.049999997, -500, -500, 0.049999997, -500, -500, -0.049999997, -500, 500, -0.049999997, -500, 500, 0.049999997, 500, 500, 0.049999997, -500, 500, -0.049999997, 500, 500, 0.049999997, -500, 500, -0.049999997, -500, 500, -0.049999997, 500, -500, 0.049999997, -500, -500, 0.049999997, 500, -500, -0.049999997, -500, -500, 0.049999997, 500, -500, -0.049999997, 500, -500, -0.049999997, -500, 500, 0.049999997, 500, -500, 0.049999997, 500, 500, 0.049999997, -500, -500, 0.049999997, 500, -500, 0.049999997, -500, 500, 0.049999997, -500, -500, -0.049999997, 500, 500, -0.049999997, 500, -500, -0.049999997, -500, 500, -0.049999997, 500, 500, -0.049999997, -500, -500, -0.049999997, -500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hli7k"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_hli7k"]
+data = PackedVector3Array(-1, 0.5, 1, 1, 0.5, 1, -1, -0.5, 1, 1, 0.5, 1, 1, -0.5, 1, -1, -0.5, 1, 1, 0.5, -1, -1, 0.5, -1, 1, -0.5, -1, -1, 0.5, -1, -1, -0.5, -1, 1, -0.5, -1, 1, 0.5, 1, 1, 0.5, -1, 1, -0.5, 1, 1, 0.5, -1, 1, -0.5, -1, 1, -0.5, 1, -1, 0.5, -1, -1, 0.5, 1, -1, -0.5, -1, -1, 0.5, 1, -1, -0.5, 1, -1, -0.5, -1, 1, 0.5, 1, -1, 0.5, 1, 1, 0.5, -1, -1, 0.5, 1, -1, 0.5, -1, 1, 0.5, -1, -1, -0.5, 1, 1, -0.5, 1, -1, -0.5, -1, 1, -0.5, 1, 1, -0.5, -1, -1, -0.5, -1)
+
+[node name="PrototypeWorld" type="Node3D" unique_id=651506463]
+
+[node name="Lobby" parent="." unique_id=418680319 instance=ExtResource("1_1edys")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=843305877]
+environment = SubResource("Environment_1edys")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1382051630]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1835899521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+
+[node name="Floor" type="StaticBody3D" parent="Geometry" unique_id=731210125]
+collision_layer = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/Floor" unique_id=1443142837]
+mesh = SubResource("BoxMesh_j86ql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Floor" unique_id=606547124]
+shape = SubResource("ConcavePolygonShape3D_j86ql")
+
+[node name="CrouchCheck" type="StaticBody3D" parent="Geometry" unique_id=950899200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4.0887322)
+collision_layer = 3
+collision_mask = 3
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Geometry/CrouchCheck" unique_id=2064910322]
+mesh = SubResource("BoxMesh_hli7k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/CrouchCheck" unique_id=484344179]
+shape = SubResource("ConcavePolygonShape3D_hli7k")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=172063082]
+_spawnable_scenes = PackedStringArray("uid://cmg0mly1spucs")
+spawn_path = NodePath("..")
+script = ExtResource("3_4g7on")
+network_player = ExtResource("1_j86ql")
